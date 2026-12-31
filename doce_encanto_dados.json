@@ -1,7 +1,7 @@
 {
  "programa": "Doce Encanto",
- "salvoEm": 1798680661957,
- "soma": "e7bb8f53fa32642c",
+ "salvoEm": 1798681345416,
+ "soma": "847f46c45f4d7fe4",
  "dados": {
   "cfg": {
    "geral": 30,
@@ -529,7 +529,9 @@
       "ing": "i27",
       "qtd": 350
      }
-    ]
+    ],
+    "rende": 25,
+    "rendeUn": "porções"
    },
    {
     "id": "r7",
