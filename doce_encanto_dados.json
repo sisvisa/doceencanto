@@ -1,7 +1,7 @@
 {
  "programa": "Doce Encanto",
- "salvoEm": 1798681500547,
- "soma": "847f46c45f4d7fe4",
+ "salvoEm": 1798682451159,
+ "soma": "b6f04cdce6d60455",
  "dados": {
   "cfg": {
    "geral": 30,
@@ -185,17 +185,19 @@
    },
    {
     "id": "i25",
-    "nome": "Forma doce branca",
+    "nome": "Forminha docinho",
     "qtd": 100,
     "un": "un",
-    "preco": 3.2
+    "preco": 3.2,
+    "tipo": "emb"
    },
    {
     "id": "i26",
     "nome": "Papel manteiga",
     "qtd": null,
     "un": "un",
-    "preco": null
+    "preco": null,
+    "tipo": "emb"
    },
    {
     "id": "i27",
