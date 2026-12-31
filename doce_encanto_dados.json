@@ -1,0 +1,569 @@
+{
+ "programa": "Doce Encanto",
+ "salvoEm": 1798677508306,
+ "soma": "8c74a122e2271a70",
+ "dados": {
+  "cfg": {
+   "geral": 30,
+   "lucro": 50
+  },
+  "ings": [
+   {
+    "id": "i0",
+    "nome": "Chocolate branco",
+    "qtd": 1000,
+    "un": "g",
+    "preco": 100
+   },
+   {
+    "id": "i1",
+    "nome": "Chocolate meio amargo",
+    "qtd": 1000,
+    "un": "g",
+    "preco": 100
+   },
+   {
+    "id": "i2",
+    "nome": "Nutella",
+    "qtd": 650,
+    "un": "g",
+    "preco": 44
+   },
+   {
+    "id": "i3",
+    "nome": "Açúcar",
+    "qtd": 1000,
+    "un": "g",
+    "preco": 4
+   },
+   {
+    "id": "i4",
+    "nome": "Cacau",
+    "qtd": 500,
+    "un": "g",
+    "preco": 50
+   },
+   {
+    "id": "i5",
+    "nome": "Canela em pó",
+    "qtd": 1000,
+    "un": "g",
+    "preco": 60
+   },
+   {
+    "id": "i6",
+    "nome": "Creme de leite",
+    "qtd": 1000,
+    "un": "g",
+    "preco": 20
+   },
+   {
+    "id": "i7",
+    "nome": "Leite em pó",
+    "qtd": 400,
+    "un": "g",
+    "preco": 19
+   },
+   {
+    "id": "i8",
+    "nome": "Nata",
+    "qtd": 300,
+    "un": "g",
+    "preco": 8
+   },
+   {
+    "id": "i9",
+    "nome": "Ovos",
+    "qtd": 1,
+    "un": "un",
+    "preco": 0.75
+   },
+   {
+    "id": "i10",
+    "nome": "Chocoball",
+    "qtd": 500,
+    "un": "g",
+    "preco": 28
+   },
+   {
+    "id": "i11",
+    "nome": "Geleia de frutas vermelhas",
+    "qtd": 500,
+    "un": "g",
+    "preco": 42
+   },
+   {
+    "id": "i12",
+    "nome": "Baunilha",
+    "qtd": null,
+    "un": "ml",
+    "preco": null
+   },
+   {
+    "id": "i13",
+    "nome": "Cream cheese",
+    "qtd": 1200,
+    "un": "g",
+    "preco": 54
+   },
+   {
+    "id": "i14",
+    "nome": "Biscoito",
+    "qtd": 370,
+    "un": "g",
+    "preco": 6
+   },
+   {
+    "id": "i15",
+    "nome": "Manteiga",
+    "qtd": 500,
+    "un": "g",
+    "preco": 25
+   },
+   {
+    "id": "i16",
+    "nome": "Amendoim",
+    "qtd": 1000,
+    "un": "g",
+    "preco": 20
+   },
+   {
+    "id": "i17",
+    "nome": "Maracujá (fruta)",
+    "qtd": 1000,
+    "un": "g",
+    "preco": 18
+   },
+   {
+    "id": "i18",
+    "nome": "Pistache",
+    "qtd": 1000,
+    "un": "g",
+    "preco": 250
+   },
+   {
+    "id": "i19",
+    "nome": "Cenoura",
+    "qtd": null,
+    "un": "g",
+    "preco": null
+   },
+   {
+    "id": "i20",
+    "nome": "Morango",
+    "qtd": 200,
+    "un": "g",
+    "preco": 9
+   },
+   {
+    "id": "i21",
+    "nome": "Banana",
+    "qtd": null,
+    "un": "g",
+    "preco": null
+   },
+   {
+    "id": "i22",
+    "nome": "Abacaxi",
+    "qtd": null,
+    "un": "g",
+    "preco": null
+   },
+   {
+    "id": "i23",
+    "nome": "Coco",
+    "qtd": 1000,
+    "un": "g",
+    "preco": 70
+   },
+   {
+    "id": "i24",
+    "nome": "Granulado",
+    "qtd": 1000,
+    "un": "g",
+    "preco": 22
+   },
+   {
+    "id": "i25",
+    "nome": "Forma doce branca",
+    "qtd": 100,
+    "un": "un",
+    "preco": 3.2
+   },
+   {
+    "id": "i26",
+    "nome": "Papel manteiga",
+    "qtd": null,
+    "un": "un",
+    "preco": null
+   },
+   {
+    "id": "i27",
+    "nome": "Leite condensado",
+    "qtd": 1000,
+    "un": "g",
+    "preco": 16
+   },
+   {
+    "id": "i28",
+    "nome": "Massa folhada",
+    "qtd": 3000,
+    "un": "g",
+    "preco": 70
+   },
+   {
+    "id": "i29",
+    "nome": "Ameixa",
+    "qtd": 500,
+    "un": "g",
+    "preco": 22
+   },
+   {
+    "id": "i30",
+    "nome": "Damasco",
+    "qtd": 500,
+    "un": "g",
+    "preco": 55
+   },
+   {
+    "id": "i31",
+    "nome": "Nozes",
+    "qtd": 1000,
+    "un": "g",
+    "preco": 90
+   },
+   {
+    "id": "i32",
+    "nome": "Margarina",
+    "qtd": 1000,
+    "un": "g",
+    "preco": 13
+   },
+   {
+    "id": "i33",
+    "nome": "Trigo",
+    "qtd": 1000,
+    "un": "g",
+    "preco": 3.9
+   },
+   {
+    "id": "i34",
+    "nome": "Coco úmido adoçado",
+    "qtd": 1000,
+    "un": "g",
+    "preco": 45
+   },
+   {
+    "id": "i35",
+    "nome": "Leite de coco",
+    "qtd": 200,
+    "un": "ml",
+    "preco": 3
+   },
+   {
+    "id": "i36",
+    "nome": "Embalagem ovo",
+    "qtd": 1,
+    "un": "un",
+    "preco": 7
+   },
+   {
+    "id": "i37",
+    "nome": "Caixa doce",
+    "qtd": 1,
+    "un": "un",
+    "preco": 3
+   },
+   {
+    "id": "i38",
+    "nome": "Sacola",
+    "qtd": 1,
+    "un": "un",
+    "preco": 5
+   },
+   {
+    "id": "i39",
+    "nome": "Caixeta branca",
+    "qtd": 100,
+    "un": "un",
+    "preco": 3.5
+   },
+   {
+    "id": "i40",
+    "nome": "Caixa para doces",
+    "qtd": 1,
+    "un": "un",
+    "preco": 5
+   },
+   {
+    "id": "i41",
+    "nome": "Hora de trabalho",
+    "qtd": 1,
+    "un": "h",
+    "preco": 15
+   }
+  ],
+  "recs": [
+   {
+    "id": "r0",
+    "nome": "Ovo 350g",
+    "preparo": "",
+    "geral": null,
+    "lucro": null,
+    "itens": [
+     {
+      "ing": "i1",
+      "qtd": 150
+     },
+     {
+      "ing": "i2",
+      "qtd": 50
+     },
+     {
+      "ing": "i27",
+      "qtd": 200
+     },
+     {
+      "ing": "i6",
+      "qtd": 100
+     },
+     {
+      "ing": "i7",
+      "qtd": 40
+     },
+     {
+      "ing": "i36",
+      "qtd": 1
+     }
+    ]
+   },
+   {
+    "id": "r1",
+    "nome": "Docinho",
+    "preparo": "",
+    "geral": null,
+    "lucro": null,
+    "itens": [
+     {
+      "ing": "i27",
+      "qtd": 2000
+     },
+     {
+      "ing": "i6",
+      "qtd": 600
+     },
+     {
+      "ing": "i15",
+      "qtd": 60
+     },
+     {
+      "ing": "i4",
+      "qtd": 30
+     },
+     {
+      "ing": "i24",
+      "qtd": 300
+     },
+     {
+      "ing": "i16",
+      "qtd": 200
+     },
+     {
+      "ing": "i39",
+      "qtd": 100
+     },
+     {
+      "ing": "i40",
+      "qtd": 1
+     },
+     {
+      "ing": "i25",
+      "qtd": 100
+     },
+     {
+      "ing": "i7",
+      "qtd": 40
+     },
+     {
+      "ing": "i10",
+      "qtd": 80
+     },
+     {
+      "ing": "i41",
+      "qtd": 1
+     }
+    ]
+   },
+   {
+    "id": "r2",
+    "nome": "Brigadeiro de Ninho",
+    "preparo": "",
+    "geral": null,
+    "lucro": null,
+    "itens": [
+     {
+      "ing": "i7",
+      "qtd": 45
+     },
+     {
+      "ing": "i0",
+      "qtd": 20
+     },
+     {
+      "ing": "i6",
+      "qtd": 100
+     },
+     {
+      "ing": "i15",
+      "qtd": 15
+     },
+     {
+      "ing": "i27",
+      "qtd": 400
+     },
+     {
+      "ing": "i2",
+      "qtd": 45
+     }
+    ]
+   },
+   {
+    "id": "r3",
+    "nome": "Brigadeiro de maracujá",
+    "preparo": "",
+    "geral": null,
+    "lucro": null,
+    "itens": [
+     {
+      "ing": "i6",
+      "qtd": 100
+     },
+     {
+      "ing": "i17",
+      "qtd": 200
+     },
+     {
+      "ing": "i15",
+      "qtd": 15
+     },
+     {
+      "ing": "i27",
+      "qtd": 400
+     }
+    ]
+   },
+   {
+    "id": "r4",
+    "nome": "Cheesecake",
+    "preparo": "",
+    "geral": null,
+    "lucro": null,
+    "itens": [
+     {
+      "ing": "i9",
+      "qtd": 3
+     },
+     {
+      "ing": "i13",
+      "qtd": 600
+     },
+     {
+      "ing": "i15",
+      "qtd": 120
+     },
+     {
+      "ing": "i20",
+      "qtd": 400
+     },
+     {
+      "ing": "i14",
+      "qtd": 200
+     },
+     {
+      "ing": "i3",
+      "qtd": 120
+     }
+    ]
+   },
+   {
+    "id": "r5",
+    "nome": "Brigadeiro de nozes",
+    "preparo": "",
+    "geral": null,
+    "lucro": null,
+    "itens": [
+     {
+      "ing": "i6",
+      "qtd": 100
+     },
+     {
+      "ing": "i27",
+      "qtd": 300
+     },
+     {
+      "ing": "i31",
+      "qtd": 100
+     }
+    ]
+   },
+   {
+    "id": "r6",
+    "nome": "Brigadeiro de damasco",
+    "preparo": "",
+    "geral": null,
+    "lucro": null,
+    "itens": [
+     {
+      "ing": "i6",
+      "qtd": 120
+     },
+     {
+      "ing": "i15",
+      "qtd": 15
+     },
+     {
+      "ing": "i30",
+      "qtd": 90
+     },
+     {
+      "ing": "i27",
+      "qtd": 350
+     }
+    ]
+   },
+   {
+    "id": "r7",
+    "nome": "Folhata de morango",
+    "preparo": "",
+    "geral": null,
+    "lucro": null,
+    "itens": [
+     {
+      "ing": "i8",
+      "qtd": 300
+     },
+     {
+      "ing": "i11",
+      "qtd": 150
+     },
+     {
+      "ing": "i20",
+      "qtd": 200
+     },
+     {
+      "ing": "i27",
+      "qtd": 800
+     },
+     {
+      "ing": "i28",
+      "qtd": 150
+     },
+     {
+      "ing": "i6",
+      "qtd": 200
+     }
+    ]
+   }
+  ]
+ }
+}
