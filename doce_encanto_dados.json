@@ -1,7 +1,7 @@
 {
  "programa": "Doce Encanto",
- "salvoEm": 1798681485816,
- "soma": "2dec869f7cb00fb7",
+ "salvoEm": 1798681500547,
+ "soma": "847f46c45f4d7fe4",
  "dados": {
   "cfg": {
    "geral": 30,
@@ -511,7 +511,7 @@
     "nome": "Brigadeiro de damasco",
     "preparo": "25 docinhos",
     "geral": null,
-    "lucro": 100,
+    "lucro": null,
     "itens": [
      {
       "ing": "i6",
