@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Doce Encanto</title>
+<style>
+:root{--azul:#b8325f;--azul-esc:#a82a55;--azul-cl:#fbe6ed;--fundo:#f5f3f4;--linha:#dfe2e6;--txt:#23303d;--sub:#66727f;--verde:#2e8b57;--verm:#c0453d;--sel:#fff6d1;--hover:#fdf0f4;--laranja:#b85c00}
+*{box-sizing:border-box}
+body{margin:0;font:14px "Segoe UI",system-ui,Arial,sans-serif;color:var(--txt);background:var(--fundo);height:100vh;display:flex}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid #d9708f;outline-offset:1px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+nav{width:204px;background:#f4b6c9;color:#6e1a38;padding:16px 10px;flex:none}
+nav h1{margin:0 0 16px}.logo{display:block;width:100%;height:auto;background:#ffdee9;border-radius:8px}
+nav button{display:flex;align-items:center;gap:10px;width:100%;height:40px;padding:0 12px;border:0;border-radius:6px;background:none;color:#6e1a38;text-align:left;margin-bottom:4px}
+nav button:hover{background:#ffffff55}
+nav button.on{background:#fff;color:var(--azul-esc);font-weight:600}
+main{flex:1;min-width:0;padding:18px 20px;display:flex;flex-direction:column}
+h2{font-size:19px;font-weight:600;margin:0 0 12px}
+.barra{display:flex;gap:10px;margin-bottom:12px}
+.busca{position:relative;flex:1;max-width:460px}
+.busca svg{position:absolute;left:10px;top:9px;color:var(--sub)}
+.busca input{padding-left:36px}
+input,textarea{width:100%;height:36px;border:1px solid #c4cad1;border-radius:5px;background:#fff;padding:0 10px}
+textarea{padding:8px 10px;resize:none;line-height:1.45}
+.b{height:36px;min-width:104px;padding:0 16px;border:0;border-radius:5px;color:#fff;font-weight:600;background:var(--azul)}
+.b.v{background:var(--verde)}.b.r{background:var(--verm)}
+.quadro{background:#fff;border:1px solid var(--linha);border-radius:7px;overflow:auto;min-height:0}
+table{width:100%;border-collapse:collapse}
+th{position:sticky;top:0;background:var(--azul-cl);color:var(--azul-esc);font-size:13px;font-weight:600;text-align:left;height:34px;padding:0 12px;white-space:nowrap;z-index:1}
+td{height:36px;padding:0 12px;border-top:1px solid #eceef0;font-size:13.5px}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lista tbody tr{cursor:pointer}
+.lista tbody tr:nth-child(even){background:#faf8f9}
+.lista tbody tr:hover{background:var(--hover)}
+.forte{font-weight:600}
+.ic{width:32px;height:32px;border:0;border-radius:5px;background:none;color:var(--azul);display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}
+.ic:hover{background:#0000000f}.ic.x{color:var(--verm)}
+.falta{color:var(--laranja);font-weight:600}
+.vazio{padding:30px;text-align:center;color:var(--sub)}
+.fundo{position:fixed;inset:0;background:#3a122266;display:flex;align-items:center;justify-content:center;padding:12px;z-index:5}
+.jan{background:#fff;border-radius:8px;width:900px;height:620px;max-width:100%;max-height:100%;display:flex;flex-direction:column;box-shadow:0 12px 40px #0004}
+.jan.p{width:520px;height:auto}
+.jan header{background:var(--azul);color:#fff;font-weight:600;height:42px;line-height:42px;padding:0 16px;border-radius:8px 8px 0 0;flex:none}
+.jan footer{border-top:1px solid var(--linha);padding:10px 16px;display:flex;gap:10px;justify-content:flex-end;flex:none}
+.corpo{padding:14px 16px;flex:1;min-height:0;overflow:auto}
+.duas{display:grid;grid-template-columns:1fr 264px;gap:14px;height:100%}
+.esq{display:flex;flex-direction:column;gap:12px;min-height:0;min-width:0}
+label,.rot{display:block;color:var(--azul);font-size:13px;font-weight:600;margin-bottom:4px}
+.itens{flex:1.35;min-height:150px}.prep{flex:1;min-height:110px;display:flex;flex-direction:column}.prep textarea{flex:1}
+.itens td{height:42px;padding:0 6px}.itens th{padding:0 8px}.itens td input{height:32px}
+.conta{background:#fcf8f9;border:1px solid var(--linha);border-radius:7px;padding:14px;align-self:start}
+.conta div{display:flex;justify-content:space-between;align-items:center;min-height:38px;gap:8px}
+.conta .soma{border-top:1px solid var(--linha);font-weight:600}
+.conta .venda{display:block;margin-top:10px;background:var(--azul-esc);color:#fff;border-radius:6px;padding:12px;text-align:center}
+.conta .venda b{display:block;font-size:27px;font-weight:600}
+.pct{display:inline-flex!important;align-items:center;gap:4px!important;min-height:0!important}
+.pct input{width:58px;height:30px;text-align:right;padding:0 7px}
+.linha{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px}
+select{width:100%;height:36px;border:1px solid #c4cad1;border-radius:5px;background:#fff;font:inherit;padding:0 8px}
+.cfg{background:#fff;border:1px solid var(--linha);border-radius:7px;padding:16px;max-width:620px;margin-bottom:12px}
+.cfg .l{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:48px}
+.cfg small{display:block;color:var(--sub);font-size:13px;font-weight:400}
+.erro{color:var(--verm);font-size:13px;margin-top:8px;min-height:18px}
+@media(max-width:820px){body{flex-direction:column}nav{width:auto;display:flex;gap:4px;padding:8px}nav h1{margin:0;width:72px;flex:none}nav{align-items:center}nav button svg{display:none}nav button{justify-content:center;margin:0;padding:0 8px}main{padding:12px}.op{display:none}.duas{display:block;height:auto}.itens{min-height:220px}.prep{height:170px;margin-bottom:12px}.jan{height:100%}.jan.p{height:auto}}
+@media(max-width:480px){.itens th:nth-child(2){width:72px!important;font-size:0}.itens th:nth-child(3),.itens td.u{display:none}.itens th:nth-child(4){width:78px!important}.itens th:nth-child(5){width:36px!important}.itens td,.itens th{padding:0 3px!important}.itens .ic{width:30px}.itens th:first-child{padding-left:8px!important}}
+.combo{position:fixed;z-index:9;overflow:auto;overscroll-behavior:contain;background:#fff;border:1px solid #c4cad1;border-radius:6px;box-shadow:0 8px 24px #0003}
+.combo div{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:42px;padding:0 12px;cursor:pointer;border-top:1px solid #eceef0}.combo div:first-child{border-top:0}
+.combo small{color:var(--sub);font-size:12.5px;white-space:nowrap}.combo small.falta{color:var(--laranja)}.combo .on,.combo [role=option]:hover{background:var(--sel)}.combo .nada{color:var(--sub);cursor:default}
+.tit{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;border-top:1px solid var(--linha)}.tit:first-child{border-top:0}.bts{display:flex;gap:10px;flex:none}.cfg .b{width:112px;padding:0}.cfg select{width:150px}
+.lembra{display:flex;align-items:center;gap:10px;background:var(--sel);border:1px solid #ecdca0;border-radius:7px;padding:8px 12px;margin-bottom:12px}.lembra span{flex:1}
+main{overflow:auto}h2{display:flex;justify-content:space-between;align-items:baseline;gap:4px 16px}.st{font-size:13px;font-weight:400;color:var(--sub)}.st.falta{color:var(--laranja);font-weight:600}.gh{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}.b:disabled{opacity:.6}
+@media(max-width:560px){.tit{padding:8px 0}.tit:has(.bts>:nth-child(2)){flex-wrap:wrap}.tit:has(.bts>:nth-child(2)) .bts{width:100%}.tit .bts>:nth-child(n):not(:only-child){flex:1;width:auto}.gh{grid-template-columns:1fr!important}h2{flex-wrap:wrap}.cfg>.bts .b{flex:1;min-width:0;width:auto}.ic{width:28px}.lista .ic[title=Editar]{display:none}.lista td,.lista th{padding:0 7px}}
+</style></head><body>
+<nav><h1><svg xmlns="http://www.w3.org/2000/svg" class="logo" viewBox="-54 -38 1863 1069" role="img" aria-label="Doce Encanto"><path fill="#bc003a" fill-rule="evenodd" d="M206 900C157 896 128 878 106 839C99 826 97 820 96 804C94 756 110 722 146 697C160 687 164 685 178 680C200 671 201 665 182 652C156 633 144 611 143 580C142 553 147 539 166 515C180 498 220 479 253 474C303 466 360 474 392 492C420 509 420 509 430 526C441 543 441 545 441 558C442 584 425 605 406 605C391 606 387 596 392 576C397 558 392 547 377 541C339 527 296 521 258 526C223 530 200 555 205 585C207 601 213 608 231 620C245 630 245 630 272 637C313 647 330 669 318 696C312 710 308 711 276 712C207 712 170 736 164 784C162 800 172 829 182 836C202 848 237 853 263 846C274 843 287 840 302 837C305 836 312 833 316 831C321 829 329 826 335 823C360 812 373 805 387 793C407 776 408 774 412 744C414 734 416 722 418 716C420 710 422 700 422 693C426 666 436 655 457 655C472 654 475 661 476 693C477 724 478 725 492 711C498 706 499 704 502 697C517 660 548 642 567 660C579 673 582 691 575 713C567 738 562 790 566 805C571 818 576 823 585 822C604 819 608 813 610 788C613 744 614 740 625 716C648 663 694 640 735 659C766 674 777 710 758 736C743 757 723 750 720 722C716 697 707 694 689 712C669 731 664 793 681 818C697 843 736 834 773 798C780 792 785 783 788 771C796 744 819 707 837 690C857 671 859 670 874 663C900 650 910 650 929 663C934 667 938 668 945 670C971 676 976 685 969 720C967 730 964 743 964 750C963 756 961 768 959 777C952 821 969 834 1001 808C1018 793 1023 782 1025 750C1026 741 1027 732 1029 723C1031 716 1033 704 1034 697C1038 669 1049 656 1066 653C1083 651 1088 661 1088 694C1089 730 1098 730 1117 694C1131 666 1145 654 1165 653C1179 653 1181 654 1186 668C1194 690 1194 688 1185 727C1166 812 1181 841 1225 808C1244 794 1247 789 1246 768C1246 761 1246 736 1246 713C1245 655 1246 656 1209 652C1192 650 1187 647 1188 639C1190 625 1203 619 1228 621C1253 622 1254 621 1274 558C1278 543 1291 514 1296 506C1298 502 1302 495 1305 490C1318 465 1346 450 1365 459C1379 466 1394 492 1396 512C1398 528 1388 568 1376 591C1358 627 1359 631 1394 632C1426 633 1431 635 1431 648C1431 664 1423 667 1375 667C1330 667 1323 670 1310 691C1302 706 1300 716 1299 755C1298 810 1303 821 1329 824C1352 827 1398 804 1408 784C1410 780 1410 777 1415 749C1430 652 1531 621 1615 687C1637 704 1660 731 1660 739C1660 756 1647 756 1628 739C1591 706 1575 707 1583 742C1593 782 1566 850 1534 866C1506 879 1499 881 1486 879C1465 876 1455 871 1438 854C1429 845 1424 841 1422 841C1413 840 1406 843 1394 849C1383 855 1347 872 1338 876C1314 884 1294 877 1272 852C1259 837 1252 837 1230 853C1218 862 1214 864 1200 870C1167 885 1154 882 1141 857C1135 845 1134 840 1133 806C1132 755 1128 755 1103 802C1100 808 1096 816 1094 820C1092 823 1086 833 1082 842C1064 880 1052 887 1030 871C1016 860 1012 860 1000 866C964 885 951 885 931 865C916 850 911 849 895 859C852 887 826 886 798 858C783 842 779 841 760 855C754 860 748 864 742 866C738 868 730 871 725 874C701 884 673 880 648 863C631 852 624 851 607 860C601 863 591 868 585 870C579 872 572 875 568 877C556 882 546 880 537 870C523 856 521 850 519 804C518 775 516 769 511 772C508 774 495 791 492 798C452 883 440 893 412 865C400 853 391 852 377 861C364 869 331 885 320 887C314 889 305 892 300 893C279 900 237 904 206 900ZM1506 830C1518 826 1534 798 1539 774C1551 703 1506 670 1477 730C1460 766 1461 811 1480 826C1486 831 1497 832 1506 830ZM873 828C889 820 898 797 908 736C912 713 912 706 905 703C898 700 871 720 864 734C845 771 839 804 848 821C853 830 863 833 873 828ZM1321 608C1337 591 1356 549 1356 531C1356 502 1333 509 1324 542C1323 546 1319 555 1316 562C1303 596 1306 624 1321 608ZM531 491C530 491 524 490 520 489C474 482 459 469 462 441C463 438 463 429 462 420C461 408 461 404 462 396C463 391 464 383 464 378C468 326 479 265 488 242C511 182 527 162 548 167C568 171 572 186 560 206C556 212 555 216 553 225C551 231 549 239 547 244C542 257 539 274 534 316C533 323 531 334 529 340C512 431 519 458 561 449C590 443 616 427 635 404C638 401 644 394 648 389C654 383 657 378 662 369C664 363 668 356 670 353C672 351 675 342 678 334C681 325 685 314 686 309C697 280 697 232 687 212C669 175 655 162 623 152C609 147 574 144 563 146C561 147 551 147 542 148C527 149 525 150 516 153C511 154 503 157 499 158C480 163 467 174 452 197C427 234 408 239 408 207C408 177 421 147 442 129C461 113 491 100 517 96C554 90 614 93 638 103C643 105 653 108 660 110C667 113 675 116 680 120C685 123 692 127 695 129C700 133 707 139 721 157C726 164 736 182 738 189C746 212 751 253 748 271C743 302 747 305 769 291C803 267 826 262 863 269C886 273 902 281 922 296C941 312 947 311 961 294C1000 247 1075 264 1075 320C1076 355 1034 368 1031 333C1030 321 1024 315 1016 315C997 315 985 347 986 394C986 422 1004 440 1026 435C1063 427 1097 396 1099 368C1101 351 1102 346 1107 337C1109 332 1112 324 1114 320C1122 298 1145 276 1165 271C1205 261 1237 277 1244 310C1250 340 1227 378 1192 396C1170 408 1163 418 1172 426C1185 438 1231 424 1265 398C1281 386 1292 384 1302 393C1313 404 1311 417 1297 428C1294 430 1291 433 1288 435C1282 441 1259 456 1251 459C1247 461 1238 465 1231 468C1215 476 1206 478 1188 479C1155 480 1141 474 1118 451C1102 435 1096 435 1075 453C1029 493 965 486 941 438C929 415 927 405 928 374C929 348 929 345 921 336C899 315 890 321 895 352C896 362 893 393 889 406C869 470 809 498 764 465C750 454 738 429 733 402C730 383 727 380 719 384C714 386 714 386 700 406C696 414 689 422 686 426C683 429 679 433 678 435C674 440 653 457 642 464C632 472 600 487 592 489C581 491 540 493 531 491ZM823 432C844 422 858 370 850 333C844 311 820 305 804 322C783 346 775 405 791 424C798 433 812 437 823 432ZM1178 365C1195 357 1209 331 1202 320C1196 310 1181 310 1170 320C1145 342 1151 378 1178 365Z"/></svg></h1><div id="menu" style="display:contents"></div></nav>
+<main id="tela"></main><div id="janela"></div>
+<script>
+"use strict";
+const I={rec:'<path d="M6 3h11a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1zM5 18h14M9 8h6"/>',ing:'<path d="M5 8h14l-1.5 13h-11zM8 8V6a4 4 0 0 1 8 0v2"/>',cfg:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',bus:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',mais:'<path d="M12 5v14M5 12h14"/>',edi:'<path d="M4 20l1-4L16 5l3 3L8 19z"/>',dup:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',exc:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>'};
+const ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const rs=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const nu=(v,d=3)=>v==null?'':v.toLocaleString('pt-BR',{maximumFractionDigits:d});
+function ler(t){t=String(t).replace(/[R$\s%]/g,'');if(!t)return null;if(t.includes(','))t=t.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(t))t=t.replace(/\./g,'');const n=Number(t);return isFinite(n)&&n>=0?n:NaN}
+const novoId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+/* ---- dados iniciais: vindos da planilha ---- */
+function inicial(){
+ const L=`Chocolate branco|1000|g|100;Chocolate meio amargo|1000|g|100;Nutella|650|g|44;Açúcar|1000|g|4;Cacau|500|g|50;Canela em pó|1000|g|60;Creme de leite|1000|g|20;Leite em pó|400|g|19;Nata|300|g|8;Ovos|1|un|0.75;Chocoball|500|g|28;Geleia de frutas vermelhas|500|g|42;Baunilha||ml|;Cream cheese|1200|g|54;Biscoito|370|g|6;Manteiga|500|g|25;Amendoim|1000|g|20;Maracujá (fruta)|1000|g|18;Pistache|1000|g|250;Cenoura||g|;Morango|200|g|9;Banana||g|;Abacaxi||g|;Coco|1000|g|70;Granulado|1000|g|22;Forma doce branca|100|un|3.2;Papel manteiga||un|;Leite condensado|1000|g|16;Massa folhada|3000|g|70;Ameixa|500|g|22;Damasco|500|g|55;Nozes|1000|g|90;Margarina|1000|g|13;Trigo|1000|g|3.9;Coco úmido adoçado|1000|g|45;Leite de coco|200|ml|3;Embalagem ovo|1|un|7;Caixa doce|1|un|3;Sacola|1|un|5;Caixeta branca|100|un|3.5;Caixa para doces|1|un|5;Hora de trabalho|1|h|15`;
+ const ings=L.split(';').map((l,i)=>{const[n,q,u,p]=l.split('|');return{id:'i'+i,nome:n,qtd:q?+q:null,un:u,preco:p?+p:null}});
+ const id=n=>ings.find(x=>x.nome===n).id;
+ const R=`Ovo 350g:Chocolate meio amargo=150,Nutella=50,Leite condensado=200,Creme de leite=100,Leite em pó=40,Embalagem ovo=1;Docinho:Leite condensado=2000,Creme de leite=600,Manteiga=60,Cacau=30,Granulado=300,Amendoim=200,Caixeta branca=100,Caixa para doces=1,Forma doce branca=100,Leite em pó=40,Chocoball=80,Hora de trabalho=1;Brigadeiro de Ninho:Leite em pó=45,Chocolate branco=20,Creme de leite=100,Manteiga=15,Leite condensado=400,Nutella=45;Brigadeiro de maracujá:Creme de leite=100,Maracujá (fruta)=200,Manteiga=15,Leite condensado=400;Cheesecake:Ovos=3,Cream cheese=600,Manteiga=120,Morango=400,Biscoito=200,Açúcar=120;Brigadeiro de nozes:Creme de leite=100,Leite condensado=300,Nozes=100;Brigadeiro de damasco:Creme de leite=120,Manteiga=15,Damasco=90,Leite condensado=350;Folhata de morango:Nata=300,Geleia de frutas vermelhas=150,Morango=200,Leite condensado=800,Massa folhada=150,Creme de leite=200`;
+ const recs=R.split(';').map((l,i)=>{const[n,t]=l.split(':');return{id:'r'+i,nome:n,preparo:'',geral:null,lucro:null,itens:t.split(',').map(x=>{const[a,q]=x.split('=');return{ing:id(a),qtd:+q}})}});
+ return{cfg:{geral:30,lucro:50},ings,recs};
+}
+/* ---- banco de dados ---- */
+const CH='doce_encanto',ARQ='doce_encanto_dados.json',NBK=5;let D,pasta=null,suja=false,salvoEm=0,fila=Promise.resolve(),avisou=false;
+const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const br=d=>d.split('-').reverse().join('/');
+let filaI=Promise.resolve();const espelha=f=>{filaI=filaI.then(()=>idb(f)).catch(()=>{});return filaI};
+/* cada dado vai para dois lugares do navegador; ao abrir vale o mais novo */
+function guarda(k,v){espelha(s=>s.put(v,k));try{localStorage.setItem(k,v);return true}catch(e){return false}}
+function apaga(k){espelha(s=>s.delete(k));try{localStorage.removeItem(k)}catch(e){}}
+async function juntar(){for(const k of[CH,CH+'_gh',CH+'_bk',CH+'_exp']){let v;try{v=await idb(s=>s.get(k))}catch(e){return}const l=pega(k);if(v==null||v===l)continue;if(k===CH){const a=conferir(v),b=l&&conferir(l);if(!a||(b&&b.salvoEm>=a.salvoEm))continue}try{localStorage.setItem(k,v)}catch(e){}}}
+function pega(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function valido(d){const num=v=>v===null||(typeof v==='number'&&isFinite(v)&&v>=0);return !!(d&&d.cfg&&typeof d.cfg.geral==='number'&&typeof d.cfg.lucro==='number'&&Array.isArray(d.ings)&&Array.isArray(d.recs)&&d.ings.every(i=>i&&i.id&&typeof i.nome==='string'&&num(i.qtd)&&num(i.preco))&&d.recs.every(r=>r&&r.id&&typeof r.nome==='string'&&typeof r.preparo==='string'&&Array.isArray(r.itens)&&r.itens.every(t=>t&&num(t.qtd))))}
+function soma(t){let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return(b>>>0).toString(16)+(a>>>0).toString(16)}
+const pacote=()=>JSON.stringify({programa:'Doce Encanto',salvoEm,soma:soma(JSON.stringify(D)),dados:D},null,1);
+/* abre um texto do banco e confere: devolve null se estiver danificado */
+function conferir(t){try{const p=JSON.parse(t);if(p.programa!=='Doce Encanto'||soma(JSON.stringify(p.dados))!==p.soma||!valido(p.dados))return null;const ids=new Set(p.dados.ings.map(i=>i.id));if(ids.size!==p.dados.ings.length||new Set(p.dados.recs.map(r=>r.id)).size!==p.dados.recs.length||p.dados.recs.some(r=>r.itens.some(x=>!ids.has(x.ing))))return null;return p}catch(e){return null}}
+const usar=p=>{D=p.dados;salvoEm=p.salvoEm||0};
+function gravar(){salvoEm=Date.now();const t=pacote(),ok=guarda(CH,t);
+ if(pasta)gravarPasta(ARQ,t);else if(!ok)falhou('Este navegador não está guardando os dados. Exporte o arquivo em Configurações antes de fechar.');ghAgenda()}
+function falhou(t){if(!avisou){avisou=true;setTimeout(()=>aviso(t),0)}}
+function gravarPasta(nome,t,sub){fila=fila.then(async()=>{const d=sub?await pasta.getDirectoryHandle(sub,{create:true}):pasta,w=await(await d.getFileHandle(nome,{create:true})).createWritable();await w.write(t);await w.close();if(!sub){suja=false;avisou=false}}).catch(()=>{suja=true;falhou('Não consegui gravar na pasta. A alteração ficou guardada no navegador. Confira a pasta em Configurações.')});return fila}
+async function lerArq(d,n){try{return await(await(await d.getFileHandle(n)).getFile()).text()}catch(e){if(e.name==='NotFoundError')return null;throw e}}
+/* backups: um por dia de uso, só os 5 últimos */
+function bksLocal(){try{const b=JSON.parse(pega(CH+'_bk'));return b&&typeof b==='object'?b:{}}catch(e){return{}}}
+async function listaBk(){const m=bksLocal();if(pasta)try{const d=await pasta.getDirectoryHandle('backups');for await(const[n,h]of d.entries()){const x=/^doce_encanto_(\d{4}-\d\d-\d\d)\.json$/.exec(n);if(x)m[x[1]]=await(await h.getFile()).text()}}catch(e){}
+ return Object.keys(m).sort().reverse().filter(k=>conferir(m[k])).map(k=>[k,m[k]])}
+async function backupDoDia(){const h=hoje(),t=pacote(),m=bksLocal();if(!m[h]){m[h]=t;Object.keys(m).sort().reverse().slice(NBK).forEach(k=>delete m[k]);guarda(CH+'_bk',JSON.stringify(m))}
+ if(pasta)try{const d=await pasta.getDirectoryHandle('backups',{create:true}),ns=[];for await(const n of d.keys())if(/^doce_encanto_\d{4}-\d\d-\d\d\.json$/.test(n))ns.push(n);const a=`doce_encanto_${h}.json`;if(!ns.includes(a)){await gravarPasta(a,m[h]||t,'backups');ns.push(a)}for(const n of ns.sort().reverse().slice(NBK))await d.removeEntry(n)}catch(e){}}
+/* lembrança da pasta escolhida */
+function idb(f){return new Promise((ok,no)=>{const q=indexedDB.open(CH,1);q.onupgradeneeded=()=>q.result.createObjectStore('x');q.onerror=()=>no(q.error);q.onsuccess=()=>{const t=q.result.transaction('x','readwrite'),r=f(t.objectStore('x'));t.oncomplete=()=>{q.result.close();ok(r?.result)};t.onerror=()=>no(t.error)}})}
+async function iniciar(){await juntar();
+ const t=pega(CH);let p=t&&conferir(t);const ruim=!!t&&!p;
+ if(p)usar(p);else D=inicial();
+ let h=null;try{h=await idb(s=>s.get('pasta'))}catch(e){}
+ desenhar();
+ if(h){let q='prompt';try{q=await h.queryPermission({mode:'readwrite'})}catch(e){}
+  if(q==='granted')return ligar(h);
+  abrir('Abrir o banco de dados',`<div>Os dados estão na pasta <b>${esc(h.name)}</b>. Toque em Abrir e permita o acesso.</div>`,1,'<button class="b v" id="ok">Abrir</button><button class="b" id="sem" style="min-width:150px">Abrir sem a pasta</button>');
+  $('#ok').onclick=async()=>{let q;try{q=await h.requestPermission({mode:'readwrite'})}catch(e){}if(q==='granted'){fechar();ligar(h)}};
+  $('#sem').onclick=()=>{fechar();ruim?danificado():prontoLocal()};return}
+ ruim?danificado():prontoLocal()}
+async function prontoLocal(){if(!(salvoEm?pega(CH):guarda(CH,pacote())))return falhou('Este navegador não está guardando os dados. Abra o programa pelo Chrome ou Edge.');if(!pega(CH+'_exp'))guarda(CH+'_exp',hoje());try{navigator.storage?.persist?.()}catch(e){}await backupDoDia();desenhar();sincronizar()}
+async function ligar(h){let t;try{t=await lerArq(h,ARQ)}catch(e){return aviso('Não consegui abrir a pasta "'+h.name+'". Escolha de novo em Configurações.')}
+ pasta=h;if(t==null)gravar();else{const p=conferir(t);if(!p)return danificado();if((p.salvoEm||0)>=salvoEm){usar(p);guarda(CH,t)}else gravarPasta(ARQ,pacote())}
+ await backupDoDia();desenhar();sincronizar()}
+async function danificado(){const g=gh();if(g)try{const x=await ghLer(g);if(x&&x.p){ghReceber(x);certo();return aviso('O banco deste aparelho estava danificado e foi recuperado do GitHub.')}}catch(e){}
+ const c=pasta&&conferir(pega(CH)||'');
+ if(c&&c.salvoEm){abrir('Banco com defeito','<div>O arquivo da pasta está danificado, mas a cópia deste navegador está inteira. Consertar com ela? Nada se perde.</div>',1,'<button class="b v" id="ok">Consertar</button><button class="b r" id="nao">Agora não</button>');
+  $('#ok').onclick=async()=>{fechar();usar(c);gravar();await backupDoDia();desenhar();aviso('Banco de dados consertado.')};$('#nao').onclick=()=>{pasta=null;fechar()};return}
+ const l=await listaBk();
+ if(l.length){abrir('Banco com defeito',`<div>O banco de dados está danificado. O último backup bom é de <b>${br(l[0][0])}</b>. Voltar para ele?</div>`,1,'<button class="b v" id="ok">Voltar</button><button class="b r" id="nao">Agora não</button>');
+  $('#ok').onclick=()=>{fechar();usar(conferir(l[0][1]));gravar();desenhar();aviso('Backup de '+br(l[0][0])+' recuperado.')};
+  $('#nao').onclick=()=>{pasta=null;fechar();aviso('Nada foi trocado. Não faça alterações agora: feche e abra o programa de novo para recuperar.')}}
+ else aviso('O banco de dados está danificado e não há backup neste aparelho. Use Configurações, Importar, com um arquivo exportado.')}
+window.addEventListener('storage',e=>{if(e.key!==CH||!e.newValue)return;const p=conferir(e.newValue);if(p){usar(p);if(!$('#janela').innerHTML)desenhar()}});
+window.addEventListener('beforeunload',e=>{if(suja)e.preventDefault()});
+function exportar(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([pacote()],{type:'application/json'}));a.download=`doce_encanto_${hoje()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3);guarda(CH+'_exp',hoje())}
+function lembrete(){const u=pega(CH+'_exp');return pasta||gh()||!u||(new Date(hoje())-new Date(u))/864e5<7?'':'<div class="lembra"><span>Faz mais de uma semana que os dados não são exportados.</span><button class="b" id="lbe">Exportar</button><button class="b" id="lbd">Depois</button></div>'}
+/* ---- GitHub: o banco fica no repositório; o token fica só neste aparelho, fora do banco e do arquivo exportado ---- */
+const API='https://api.github.com/repos/';let ghTxt='',ghErro=false,ghOcupado=false,ghDeNovo=false,ghT=0;
+function gh(){try{const c=JSON.parse(pega(CH+'_gh'));return c&&c.repo&&c.token?c:null}catch(e){return null}}
+function ghMuda(x){const c=gh();if(c)guarda(CH+'_gh',JSON.stringify({...c,...x}))}
+function mostra(t,erro){ghTxt=t;ghErro=!!erro;$$('.st').forEach(e=>{e.textContent=t;e.classList.toggle('falta',ghErro)})}
+const estado=()=>`<span class="st${ghErro?' falta':''}">${esc(ghTxt)}</span>`;
+class GhErro extends Error{constructor(c,m){super(m);this.cod=c}}
+async function pede(c,cam,o={}){let r;const a=new AbortController(),t=setTimeout(()=>a.abort(),20000);
+ try{r=await fetch(API+c.repo+cam,{cache:'no-store',signal:a.signal,...o,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+c.token}});
+  const j=await r.json().catch(()=>({}));if(r.ok)return j;
+  const lim=r.status===429||(r.status===403&&/rate limit/i.test(j.message||''));
+  throw new GhErro(lim?'lim':r.status,r.status===401?'Token inválido ou vencido. Cole um novo em Configurações.':lim?'O GitHub pediu para esperar um pouco.':r.status===403?'O token não tem permissão. Em Contents, marque Read and write.':r.status===404?'Repositório não encontrado. Confira o nome e se o token tem acesso a ele.':'O GitHub respondeu com erro '+r.status+'.')}
+ catch(e){throw e instanceof GhErro?e:new GhErro('net','Sem conexão com o GitHub.')}finally{clearTimeout(t)}}
+const p64=t=>{let s='';for(const b of new TextEncoder().encode(t))s+=String.fromCharCode(b);return btoa(s)};
+const d64=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+async function ghLer(c){try{const j=await pede(c,'/contents/'+ARQ);return{sha:j.sha,p:conferir(d64(j.content||''))}}catch(e){if(e.cod===404)return null;throw e}}
+async function ghEnviar(c,sha){const em=salvoEm,j=await pede(c,'/contents/'+ARQ,{method:'PUT',body:JSON.stringify({message:'Doce Encanto '+new Date().toLocaleString('pt-BR'),content:p64(pacote()),...(sha?{sha}:{})})});ghMuda({sha:j.content.sha,sinc:em})}
+function ghReceber(r){usar(r.p);const t=pacote();guarda(CH,t);if(pasta)gravarPasta(ARQ,t);ghMuda({sha:r.sha,sinc:salvoEm});desenhar()}
+function ghAgenda(ms=1200){if(!gh())return;clearTimeout(ghT);ghT=setTimeout(sincronizar,ms)}
+const certo=()=>mostra('Salvo no GitHub às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}));
+async function sincronizar(){
+ const c=gh();if(!c)return;if(ghOcupado){ghDeNovo=true;return}
+ ghOcupado=true;clearTimeout(ghT);mostra('Sincronizando…');
+ try{const r=await ghLer(c);
+  if(!gh()||gh().repo!==c.repo)return;
+  const mudou=salvoEm>0&&salvoEm!==c.sinc;
+  if(!r){await pede(c,'');if(!salvoEm){salvoEm=Date.now();guarda(CH,pacote())}await ghEnviar(c);certo()}
+  else if(r.sha===c.sha&&salvoEm){if(mudou)await ghEnviar(c,r.sha);certo()}
+  else if($('#janela').innerHTML){mostra('Aguardando fechar a janela');ghAgenda(2500)}
+  else if(!r.p){mostra('Arquivo do GitHub com defeito',1);escolha('O arquivo do GitHub está danificado. Consertar com os dados deste aparelho?','Consertar',async()=>{if(!salvoEm)salvoEm=Date.now();await ghEnviar(c,r.sha)})}
+  else if(!mudou){ghReceber(r);certo()}
+  else if(r.p.salvoEm===salvoEm){ghMuda({sha:r.sha,sinc:salvoEm});certo()}
+  else{mostra('Escolha qual versão usar',1);const h=t=>new Date(t).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
+   abrir('Duas versões dos dados',`<div>Os dados foram alterados neste aparelho e também em outro. Qual versão usar?</div><div style="margin-top:12px"><b>GitHub:</b> ${h(r.p.salvoEm)}, ${r.p.dados.recs.length} receitas<br><b>Este aparelho:</b> ${h(salvoEm)}, ${D.recs.length} receitas</div>`,1,'<button class="b" id="vg">Do GitHub</button><button class="b" id="va">Deste aparelho</button>');
+   $('#vg').onclick=()=>{fechar();const m=bksLocal();m[hoje()]=pacote();guarda(CH+'_bk',JSON.stringify(m));ghReceber(r);certo()};
+   $('#va').onclick=()=>{fechar();tenta(()=>ghEnviar(c,r.sha))}}
+ }catch(e){if(e.cod===409||e.cod===422)ghDeNovo=true;else falhaGh(e)}
+ finally{ghOcupado=false;if(ghDeNovo){ghDeNovo=false;ghAgenda(1500)}}}
+function falhaGh(e){if(!(e instanceof GhErro)){mostra('Não consegui sincronizar',1);return}mostra(e.cod==='net'?'Sem internet: salvo no aparelho, envia depois':e.message,1);if(e.cod==='net'||e.cod==='lim'||e.cod>=500)ghAgenda(60000)}
+async function tenta(f){mostra('Sincronizando…');try{await f();certo()}catch(e){if(e.cod===409||e.cod===422)ghAgenda(500);else falhaGh(e)}}
+function escolha(t,b,f){abrir('Confirmar',`<div>${esc(t)}</div>`,1,`<button class="b v" id="ok">${b}</button><button class="b r" id="no">Agora não</button>`);$('#ok').onclick=()=>{fechar();tenta(f)};$('#no').onclick=fechar}
+const limpaRepo=t=>t.trim().replace(/^(https?:\/\/)?(www\.)?github\.com\//i,'').replace(/\.git$/,'').replace(/\/+$/,'');
+window.addEventListener('online',()=>ghAgenda(300));
+document.addEventListener('visibilitychange',()=>{if(gh())sincronizar()});
+function ghTela(){const c=gh();return `<div class="cfg"><div class="tit"><span class="rot">GitHub<small>${c?'O banco de dados fica no repositório e uma cópia neste aparelho.':'Guarda o banco de dados no seu repositório. Use um repositório privado.'}</small></span></div>
+ <div class="gh"><div><label for="gr">Repositório</label><input id="gr" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="usuario/repositorio" value="${esc(c?.repo||'sisvisa/doceencanto')}"></div><div><label for="gt">Token</label><input id="gt" type="password" autocomplete="new-password" placeholder="${c?'Guardado neste aparelho':'Cole o token'}"></div></div>
+ <div class="erro" id="ge" role="alert"></div><div class="bts"><button class="b v" id="gs">${c?'Salvar':'Conectar'}</button>${c?'<button class="b" id="gn">Sincronizar</button><button class="b r" id="gd">Desconectar</button>':''}</div></div>`}
+function ghLiga(){
+ $('#gs').onclick=async()=>{const c=gh(),repo=limpaRepo($('#gr').value),token=$('#gt').value.trim()||c?.token||'',er=t=>{const e=$('#ge');if(e)e.textContent=t};
+  if(!/^[\w.-]+\/[\w.-]+$/.test(repo))return er('Escreva o repositório assim: usuario/repositorio');if(!token)return er('Cole o token.');if(/[^\x21-\x7e]/.test(token))return er('O token tem algum caractere errado. Copie de novo.');
+  const b=$('#gs');b.disabled=true;er('Conferindo…');let i;try{i=await pede({repo,token},'')}catch(e){b.disabled=false;return er(e.message)}
+  b.disabled=false;er('');
+  const vai=()=>{const igual=c&&c.repo===repo;if(!guarda(CH+'_gh',JSON.stringify({repo,token,sha:igual?c.sha:null,sinc:igual?c.sinc:0})))return aviso('Este navegador não deixou guardar o token.');desenhar();sincronizar()};
+  if(i.private===false)pergunta('Este repositório é público: qualquer pessoa pode ver as receitas e os preços. Usar mesmo assim?',vai);else vai()};
+ if($('#gn'))$('#gn').onclick=sincronizar;
+ if($('#gd'))$('#gd').onclick=()=>pergunta('Desconectar do GitHub neste aparelho? Os dados continuam aqui e no repositório.',()=>{apaga(CH+'_gh');clearTimeout(ghT);mostra('');desenhar()})}
+/* ---- a conta ---- */
+const ingDe=id=>D.ings.find(i=>i.id===id);
+const unit=i=>i&&i.qtd>0&&i.preco!=null?i.preco/i.qtd:null;
+function conta(r){let ing=0,falta=0;for(const t of r.itens){const u=unit(ingDe(t.ing));if(u==null||t.qtd==null||isNaN(t.qtd))falta++;else ing+=u*t.qtd}
+ const g=r.geral??D.cfg.geral,l=r.lucro??D.cfg.lucro,geral=ing*g/100,custo=ing+geral,lucro=custo*l/100;return{ing,g,l,geral,custo,lucro,venda:custo+lucro,falta}}
+/* ---- telas ---- */
+let guia='rec',filtro='';
+const M=[['rec','Receitas'],['ing','Ingredientes'],['cfg','Configurações']];
+function desenhar(){
+ $('#menu').innerHTML=M.map(([k,n])=>`<button data-g="${k}" class="${guia===k?'on':''}">${ic(k)}${n}</button>`).join('');
+ $$('#menu button').forEach(b=>b.onclick=()=>{guia=b.dataset.g;filtro='';desenhar()});
+ if(guia==='cfg')return config();const lb=lembrete();
+ const rec=guia==='rec';
+ $('#tela').innerHTML=`<h2>${rec?'Receitas':'Ingredientes'}${estado()}</h2><div class="barra"><div class="busca">${ic('bus')}<input id="q" type="search" aria-label="Buscar" placeholder="${rec?'Buscar receita ou ingrediente':'Buscar ingrediente'}"></div><button class="b" id="novo">Novo</button></div><div class="quadro lista" id="lst"></div>`;if(lb)$('.barra').insertAdjacentHTML('beforebegin',lb),$('#lbe').onclick=()=>{exportar();$('.lembra').remove()},$('#lbd').onclick=()=>{guarda(CH+'_exp',hoje());$('.lembra').remove()};
+ $('#q').value=filtro;$('#q').oninput=e=>{filtro=e.target.value;lista()};
+ $('#novo').onclick=()=>rec?janRec():janIng();lista();
+}
+function lista(){
+ const q=norm(filtro),rec=guia==='rec',ord=(a,b)=>a.nome.localeCompare(b.nome,'pt-BR');let h;
+ if(rec){const l=D.recs.filter(r=>norm(r.nome).includes(q)||r.itens.some(t=>norm(ingDe(t.ing)?.nome??'').includes(q))).sort(ord);
+  h=l.length?`<table><thead><tr><th>Receita</th><th class="n op">Ingredientes</th><th class="n">Custo</th><th class="n op">Lucro</th><th class="n">Preço de venda</th><th></th></tr></thead><tbody>${l.map(r=>{const c=conta(r);return`<tr data-id="${r.id}"><td class="forte">${esc(r.nome)}${c.falta?' <span class="falta">· falta preço</span>':''}</td><td class="n op">${rs(c.ing)}</td><td class="n">${rs(c.custo)}</td><td class="n op">${rs(c.lucro)}</td><td class="n forte">${rs(c.venda)}</td>${acoes(r)}</tr>`}).join('')}</tbody></table>`:'';}
+ else{const l=D.ings.filter(i=>norm(i.nome).includes(q)).sort(ord);
+  h=l.length?`<table><thead><tr><th>Ingrediente</th><th class="n">Embalagem</th><th class="n">Preço</th><th class="n op">Custo por unidade</th><th class="n op">Preço atualizado</th><th></th></tr></thead><tbody>${l.map(i=>{const u=unit(i);return`<tr data-id="${i.id}"><td class="forte">${esc(i.nome)}</td><td class="n">${i.qtd!=null?nu(i.qtd)+' '+esc(i.un):'–'}</td><td class="n">${i.preco!=null?rs(i.preco):'<span class="falta">sem preço</span>'}</td><td class="n op">${u==null?'–':'R$ '+u.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:4})+' / '+esc(i.un)}</td><td class="n op">${i.data?i.data.split('-').reverse().join('/'):'–'}</td>${acoes(i)}</tr>`}).join('')}</tbody></table>`:'';}
+ $('#lst').innerHTML=h||'<div class="vazio">Nada encontrado.</div>';
+ $$('#lst tr[data-id]').forEach(tr=>{const id=tr.dataset.id;tr.onclick=e=>{if(e.target.closest('.x'))return rec?excRec(id):excIng(id);if(e.target.closest('.dup'))return janRec(null,D.recs.find(r=>r.id===id));rec?janRec(id):janIng(id)}});
+}
+const acoes=x=>`<td class="n"><button class="ic" title="Editar" aria-label="Editar ${esc(x.nome)}">${ic('edi')}</button>${x.itens?`<button class="ic dup" title="Duplicar" aria-label="Duplicar ${esc(x.nome)}">${ic('dup')}</button>`:''}<button class="ic x" title="Excluir" aria-label="Excluir ${esc(x.nome)}">${ic('exc')}</button></td>`;
+function excRec(id){const r=D.recs.find(x=>x.id===id);pergunta(`Excluir a receita "${r.nome}"?`,()=>{D.recs=D.recs.filter(x=>x.id!==id);gravar();lista()})}
+function excIng(id){const i=ingDe(id),u=D.recs.filter(r=>r.itens.some(t=>t.ing===id));
+ if(u.length)return aviso(`"${i.nome}" está em uso: ${u.map(r=>r.nome).join(', ')}. Tire das receitas antes de excluir.`);
+ pergunta(`Excluir o ingrediente "${i.nome}"?`,()=>{D.ings=D.ings.filter(x=>x.id!==id);gravar();lista()})}
+/* ---- janelas ---- */
+function abrir(tit,corpo,peq,rod){$('#janela').innerHTML=`<div class="fundo"><div class="jan ${peq?'p':''}" role="dialog" aria-modal="true" aria-label="${esc(tit)}"><header>${esc(tit)}</header><div class="corpo">${corpo}</div><footer>${rod||'<button class="b v" id="ok">Salvar</button><button class="b r" id="no">Cancelar</button>'}</footer></div></div>`;const n=$('#no');if(n)n.onclick=fechar}
+function fechar(){$('#janela').innerHTML=''}
+function aviso(t){abrir('Aviso',`<div>${esc(t)}</div>`,1,'<button class="b" id="no">OK</button>');$('#no').focus()}
+function pergunta(t,f){abrir('Confirmar',`<div>${esc(t)}</div>`,1,'<button class="b v" id="ok">Sim</button><button class="b r" id="no">Não</button>');$('#ok').onclick=()=>{fechar();f()};$('#no').focus()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#nm')&&!$('#f1'))$('#no')?.click()});
+function janIng(id){const i=id?ingDe(id):{nome:'',qtd:null,un:'g',preco:null};
+ abrir(id?'Editar ingrediente':'Novo ingrediente',`<label for="f1">Nome</label><input id="f1" value="${esc(i.nome)}"><div class="linha"><div><label for="f2">Quantidade da embalagem</label><input id="f2" inputmode="decimal" class="n" value="${nu(i.qtd)}"></div><div><label for="f3">Medida</label><select id="f3">${['g','ml','un','h'].map(u=>`<option ${u===i.un?'selected':''}>${u}</option>`).join('')}</select></div><div><label for="f4">Preço pago (R$)</label><input id="f4" inputmode="decimal" class="n" value="${i.preco==null?'':i.preco.toLocaleString('pt-BR',{minimumFractionDigits:2})}"></div></div><div class="erro" id="er" role="alert"></div>`,1);
+ $('.linha').style.alignItems='end';$('#f1').focus();
+ $('#ok').onclick=()=>{const n=$('#f1').value.trim(),q=ler($('#f2').value),p=ler($('#f4').value);let m='';
+  if(!n)m='Digite o nome.';else if(D.ings.some(x=>x.id!==id&&norm(x.nome)===norm(n)))m='Já existe um ingrediente com esse nome.';else if(Number.isNaN(q)||q===0)m='Quantidade inválida.';else if(Number.isNaN(p))m='Preço inválido.';
+  if(m){$('#er').textContent=m;return}
+  const o={nome:n,qtd:q,un:$('#f3').value,preco:p};const at=id&&ingDe(id);if(p==null)o.data=null;else if(!at||at.preco!==p||at.qtd!==q||at.un!==o.un)o.data=hoje();if(at)Object.assign(at,o);else D.ings.push({id:novoId(),...o});gravar();fechar();lista()}}
+function nomeCopia(n){let c=n+' (cópia)',k=2;while(D.recs.some(r=>norm(r.nome)===norm(c)))c=`${n} (cópia ${k++})`;return c}
+function janRec(id,base){const o=id?D.recs.find(r=>r.id===id):base?{...base,nome:nomeCopia(base.nome)}:{nome:'',preparo:'',geral:null,lucro:null,itens:[]};
+ const r=structuredClone(o);r.itens.forEach(t=>t.txt=ingDe(t.ing)?.nome??'');if(!r.itens.length)r.itens.push({ing:null,qtd:null,txt:''});
+ abrir(id?'Editar receita':base?'Duplicar receita':'Nova receita',`<div class="duas"><div class="esq"><div><label for="nm">Nome da receita</label><input id="nm" value="${esc(r.nome)}"></div>
+ <div class="quadro itens"><table><thead><tr><th>Ingrediente</th><th class="n" style="width:96px">Quantidade</th><th style="width:44px"></th><th class="n" style="width:92px">Custo</th><th style="width:44px"><button class="ic" id="add" title="Adicionar ingrediente" aria-label="Adicionar ingrediente">${ic('mais')}</button></th></tr></thead><tbody id="its"></tbody></table></div>
+ <div class="prep"><label for="pr">Modo de preparo</label><textarea id="pr" placeholder="Escreva o passo a passo da receita">${esc(r.preparo)}</textarea></div></div>
+ <div><div class="conta"><div><span>Ingredientes</span><span id="c1"></span></div><div><span>Gás, energia etc.</span><span class="pct"><input id="pg" inputmode="decimal" aria-label="Porcentagem de custo geral">%</span></div><div><span></span><span id="c2"></span></div><div class="soma"><span>Custo total</span><span id="c3"></span></div><div><span>Lucro</span><span class="pct"><input id="pl" inputmode="decimal" aria-label="Porcentagem de lucro">%</span></div><div><span></span><span id="c4"></span></div><div class="venda">Preço de venda<b id="c5"></b></div></div><div class="erro" id="er" role="alert"></div></div></div>`);
+ $('#pg').value=nu(r.geral??D.cfg.geral,2);$('#pl').value=nu(r.lucro??D.cfg.lucro,2);
+ const calc=()=>{const c=conta({...r,itens:r.itens.filter(t=>t.txt.trim())});$('#c1').textContent=rs(c.ing);$('#c2').textContent='+ '+rs(c.geral);$('#c3').textContent=rs(c.custo);$('#c4').textContent='+ '+rs(c.lucro);$('#c5').textContent=rs(c.venda);
+  $$('#its tr').forEach((tr,k)=>{const t=r.itens[k],i=ingDe(t.ing),u=unit(i);tr.querySelector('.u').textContent=i?i.un:'';tr.querySelector('.c').innerHTML=!t.txt.trim()?'':!i?(document.activeElement===tr.querySelector('.i')?'':'<span class="falta">não achei</span>'):u==null?'<span class="falta">sem preço</span>':rs(u*(t.qtd||0))})};
+ const pct=(el,k)=>$(el).oninput=e=>{const v=ler(e.target.value);r[k]=v==null||Number.isNaN(v)||v===D.cfg[k]?null:v;calc()};pct('#pg','geral');pct('#pl','lucro');
+ const its=()=>{$('#its').innerHTML=r.itens.map(t=>`<tr><td><input class="i" role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-label="Ingrediente" placeholder="Buscar ingrediente" value="${esc(t.txt)}"></td><td><input class="n q" inputmode="decimal" aria-label="Quantidade" value="${nu(t.qtd)}"></td><td class="u"></td><td class="n c"></td><td><button class="ic x" title="Remover" aria-label="Remover ingrediente">${ic('exc')}</button></td></tr>`).join('');
+  $$('#its tr').forEach((tr,k)=>{const t=r.itens[k];const ci=tr.querySelector('.i');ci.oninput=e=>{t.txt=e.target.value;t.ing=D.ings.find(i=>norm(i.nome)===norm(t.txt))?.id??null;calc()};comboIng(ci,()=>tr.querySelector('.q').focus());ci.addEventListener('blur',()=>setTimeout(()=>ci.isConnected&&calc()));tr.querySelector('.q').oninput=e=>{t.qtd=ler(e.target.value);calc()};tr.querySelector('.x').onclick=()=>{r.itens.splice(k,1);its()}});calc()};
+ its();$('#add').onclick=()=>{r.itens.push({ing:null,qtd:null,txt:''});its();$$('#its .i').at(-1).focus()};if(!id){$('#nm').focus();$('#nm').select()}
+ $('#ok').onclick=()=>{const n=$('#nm').value.trim(),l=r.itens.filter(t=>t.txt.trim()||t.qtd!=null);let m='';
+  if(!n)m='Digite o nome da receita.';else if(D.recs.some(x=>x.id!==id&&norm(x.nome)===norm(n)))m='Já existe uma receita com esse nome.';else if(['#pg','#pl'].some(s=>{const v=ler($(s).value);return v==null||Number.isNaN(v)}))m='Confira as porcentagens.';
+  else{const s=l.find(t=>!t.ing),z=l.find(t=>!(t.qtd>0));if(s)m=s.txt.trim()?`"${s.txt}" não está cadastrado em Ingredientes.`:'Escolha o ingrediente da linha em branco.';else if(z)m=`Confira a quantidade de "${z.txt}".`}
+  if(m){$('#er').textContent=m;return}
+  const x={nome:n,preparo:$('#pr').value,geral:r.geral,lucro:r.lucro,itens:l.map(t=>({ing:t.ing,qtd:t.qtd}))};const at=id&&D.recs.find(y=>y.id===id);if(at)Object.assign(at,x);else D.recs.push({id:novoId(),...x});gravar();fechar();lista()}}
+/* lista suspensa: abre ao tocar no campo e filtra enquanto digita */
+function comboIng(el,depois){let cx=null,ops=[],k=-1;
+ const fecha=()=>{if(!cx)return;cx.remove();cx=null;k=-1;el.setAttribute('aria-expanded','false');el.removeAttribute('aria-activedescendant');removeEventListener('scroll',rola,true);removeEventListener('resize',lugar);visualViewport?.removeEventListener('resize',lugar)};
+ const rola=e=>{if(cx&&!cx.contains(e.target))lugar()};
+ const lugar=()=>{if(!cx)return;if(!el.isConnected)return fecha();const q=el.getBoundingClientRect(),v=window.visualViewport,cima=v?v.offsetTop:0,baixo=cima+(v?v.height:innerHeight),ab=baixo-q.bottom-10,ac=q.top-cima-10,sobe=ab<150&&ac>ab,w=Math.min(Math.max(q.width,300),innerWidth-16);
+  cx.style.width=w+'px';cx.style.left=Math.max(8,Math.min(q.left,innerWidth-w-8))+'px';cx.style.maxHeight=Math.max(84,Math.min(264,sobe?ac:ab))+'px';if(sobe){cx.style.top='auto';cx.style.bottom=innerHeight-q.top+3+'px'}else{cx.style.bottom='auto';cx.style.top=q.bottom+3+'px'}};
+ const marca=n=>{k=n;[...cx.querySelectorAll('[role=option]')].forEach((o,x)=>{o.classList.toggle('on',x===k);o.setAttribute('aria-selected',x===k);if(x===k){o.scrollIntoView({block:'nearest'});el.setAttribute('aria-activedescendant',o.id)}})};
+ const pega1=n=>{const i=ops[n];if(!i)return;el.value=i.nome;el.dispatchEvent(new Event('input'));fecha();depois()};
+ const abre=tudo=>{const q=tudo?'':norm(el.value);ops=D.ings.filter(i=>norm(i.nome).includes(q)).sort((a,b)=>(norm(b.nome).startsWith(q)-norm(a.nome).startsWith(q))||a.nome.localeCompare(b.nome,'pt-BR'));
+  if(!cx){cx=document.createElement('div');cx.className='combo';cx.id='combo';cx.setAttribute('role','listbox');document.body.append(cx);el.setAttribute('aria-expanded','true');el.setAttribute('aria-controls','combo');addEventListener('scroll',rola,true);addEventListener('resize',lugar);visualViewport?.addEventListener('resize',lugar);
+   cx.onmousedown=e=>e.preventDefault();cx.onclick=e=>{const o=e.target.closest('[role=option]');if(o)pega1(+o.dataset.n)}}
+  cx.innerHTML=ops.length?ops.map((i,n)=>`<div role="option" id="op${n}" data-n="${n}"><span>${esc(i.nome)}</span><small${unit(i)==null?' class="falta"':''}>${unit(i)==null?'sem preço':nu(i.qtd)+' '+esc(i.un)+' · '+rs(i.preco)}</small></div>`).join(''):'<div class="nada">Nenhum ingrediente encontrado</div>';cx.scrollTop=0;k=-1;lugar();if(q&&ops.length)marca(0)};
+ el.addEventListener('focus',()=>{el.select();abre(true)});el.addEventListener('click',()=>{if(!cx)abre(true)});el.addEventListener('input',e=>{if(e.isTrusted)abre(false)});el.addEventListener('blur',fecha);
+ el.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!cx)abre(true);if(ops.length)marca((k+(e.key==='ArrowDown'?1:-1)+ops.length+(k<0&&e.key==='ArrowUp'?1:0))%ops.length)}else if(e.key==='Enter'){e.preventDefault();if(cx&&k>=0)pega1(k);else{fecha();depois()}}else if(e.key==='Tab'&&cx&&k>=0&&el.value.trim()){e.preventDefault();pega1(k)}else if(e.key==='Escape'&&cx){e.stopPropagation();fecha()}})}
+async function config(){
+ const tem='showDirectoryPicker'in window,bk=await listaBk();if(guia!=='cfg')return;
+ $('#tela').innerHTML=`<h2>Configurações${estado()}</h2><div class="cfg"><div class="tit"><label for="g">Custo geral<small>Gás, energia, água etc. Somado sobre o custo dos ingredientes.</small></label><span class="pct"><input id="g" inputmode="decimal">%</span></div><div class="tit"><label for="l">Lucro<small>Somado sobre o custo já com o custo geral.</small></label><span class="pct"><input id="l" inputmode="decimal">%</span></div><div class="erro" id="er" role="alert"></div><button class="b v" id="sv">Salvar</button></div>
+ ${ghTela()}
+ <div class="cfg"><div class="tit"><span class="rot">Banco de dados<small>${pasta?'Salvo na pasta '+esc(pasta.name)+(suja?' (última gravação falhou)':'')+'.':tem?'Cópia salva neste navegador. Se quiser, escolha uma pasta.':'Cópia salva neste navegador.'}</small></span><span class="bts">${tem?'<button class="b" id="pa">Pasta</button>':''}</span></div>
+ <div class="tit"><span class="rot">Verificar<small>Confere se o banco de dados está inteiro.</small></span><span class="bts"><button class="b" id="ve">Verificar</button></span></div>
+ <div class="tit"><label for="bk">Backup<small>Um por dia de uso, só os 5 últimos.</small></label><span class="bts"><select id="bk">${bk.map(b=>`<option value="${b[0]}">${br(b[0])}</option>`).join('')}</select><button class="b" id="re">Restaurar</button></span></div>
+ <div class="tit"><span class="rot">Arquivo de dados<small>Para levar a outro aparelho.</small></span><span class="bts"><button class="b" id="ex">Exportar</button><button class="b" id="im">Importar</button></span></div></div><input type="file" id="arq" accept=".json,application/json" hidden>`;
+ ghLiga();$('#g').value=nu(D.cfg.geral,2);$('#l').value=nu(D.cfg.lucro,2);
+ $('#sv').onclick=()=>{const g=ler($('#g').value),l=ler($('#l').value);if([g,l].some(v=>v==null||Number.isNaN(v))){$('#er').textContent='Confira as porcentagens.';return}D.cfg={geral:g,lucro:l};$('#er').textContent='';aviso('Porcentagens salvas. Os preços já foram recalculados.');gravar()};
+ if(tem)$('#pa').onclick=async()=>{let h;try{h=await showDirectoryPicker({id:'doce',mode:'readwrite'})}catch(e){if(e.name!=='AbortError')aviso('Não consegui usar essa pasta. Escolha outra, como Documentos.');return}
+  let t;try{t=await lerArq(h,ARQ)}catch(e){return aviso('Não consegui ler essa pasta. Escolha outra.')}
+  const vai=async()=>{try{await idb(s=>s.put(h,'pasta'))}catch(e){}await ligar(h)};
+  if(t==null)return vai();
+  pergunta('Essa pasta já tem um banco do Doce Encanto. Usar os dados dela no lugar dos atuais?',()=>{salvoEm=0;vai()})};
+ $('#ve').onclick=async()=>{await fila;let t;try{t=pasta?await lerArq(pasta,ARQ):pega(CH)}catch(e){}if(t&&conferir(t))aviso(`Banco de dados em ordem: ${D.recs.length} receitas e ${D.ings.length} ingredientes.`);else danificado()};
+ $('#re').onclick=()=>{const b=bk.find(x=>x[0]===$('#bk').value);if(b)pergunta(`Voltar para o backup de ${br(b[0])}? O que foi feito depois dele será perdido.`,()=>{usar(conferir(b[1]));gravar();desenhar()})};
+ $('#ex').onclick=exportar;$('#im').onclick=()=>$('#arq').click();
+ $('#arq').onchange=async e=>{let p=null;try{p=conferir(await e.target.files[0].text())}catch(x){}e.target.value='';if(!p)return aviso('Este arquivo está danificado ou não é do Doce Encanto.');pergunta(`Trocar todos os dados atuais pelos do arquivo? Ele tem ${p.dados.recs.length} receitas e ${p.dados.ings.length} ingredientes.`,()=>{usar(p);gravar();desenhar()})}}
+iniciar();
+</script></body></html>
