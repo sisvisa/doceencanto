@@ -1,7 +1,7 @@
 {
  "programa": "Doce Encanto",
- "salvoEm": 1798677508306,
- "soma": "8c74a122e2271a70",
+ "salvoEm": 1798679710320,
+ "soma": "eaf821afa9034081",
  "dados": {
   "cfg": {
    "geral": 30,
@@ -561,6 +561,23 @@
      {
       "ing": "i6",
       "qtd": 200
+     }
+    ]
+   },
+   {
+    "id": "myavgiuoc1q6",
+    "nome": "Teste",
+    "preparo": "Não 5e,",
+    "geral": null,
+    "lucro": null,
+    "itens": [
+     {
+      "ing": "i3",
+      "qtd": 600
+     },
+     {
+      "ing": "i29",
+      "qtd": 258
      }
     ]
    }
